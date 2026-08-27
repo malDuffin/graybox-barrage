@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08090c;
+  --color-surface: #12141a;
+  --color-elevated: #1a1d26;
+  --color-fg: #e8edf4;
+  --color-muted: #8b93a1;
+  --color-subtle: #5c6472;
+  --color-border: rgb(232 237 244 / 0.12);
+  --color-border-strong: rgb(232 237 244 / 0.22);
+  --color-accent: #c5cdd8;
+  --color-accent-fg: #0b0d12;
+  --color-ice: #b7c6d6;
+  --color-danger: #c45b5b;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  html,
+  body,
+  #root,
+  canvas {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+
+  button,
+  a,
+  label,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+    touch-action: auto;
+  }
+}
+
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  background: rgb(14 16 22 / 0.48);
+  border: 1px solid rgb(220 230 242 / 0.16);
+  box-shadow:
+    0 8px 32px rgb(0 0 0 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+}
+
+.liquid-glass::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 22% 12%, rgb(210 224 240 / 0.14), transparent 42%),
+    radial-gradient(circle at 78% 88%, rgb(160 180 200 / 0.08), transparent 48%);
+  animation: liquid-shift 14s ease-in-out infinite;
+}
+
+@keyframes liquid-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(4%, -3%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass::before {
+    animation: none;
+  }
+}
+
+.gun-select {
+  color: var(--color-fg);
+  background-color: rgb(14 16 22 / 0.72);
+  border: 1px solid rgb(220 230 242 / 0.16);
+  outline: none;
+  cursor: pointer;
+}
+.gun-select:focus {
+  border-color: rgb(183 198 214 / 0.55);
+}
+.gun-select option,
+.gun-select optgroup {
+  background: #12141a;
+  color: #e8edf4;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.boot-panel {
+  background:
+    radial-gradient(circle at 50% 0%, rgb(183 198 214 / 0.08), transparent 42%),
+    rgb(8 9 12 / 0.78);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+.boot-panel-out {
+  animation: boot-fade 0.34s ease forwards;
+}
+@keyframes boot-fade {
+  to {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+.boot-bar {
+  transition: width 0.28s ease;
+  box-shadow: 0 0 18px rgb(183 198 214 / 0.45);
+}
+.boot-log {
+  border: 1px solid rgb(220 230 242 / 0.1);
+}
+.boot-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.boot-prefix {
+  display: inline-block;
+  width: 1.1em;
+  color: rgb(183 198 214 / 0.55);
+}
+.boot-sys {
+  color: var(--color-ice);
+  letter-spacing: 0.04em;
+}
+.boot-ok {
+  color: #c8e4c8;
+}
+.boot-info {
+  color: var(--color-fg);
+}
+.boot-dim {
+  color: var(--color-subtle);
+}
+.boot-warn {
+  color: #e0b48a;
+}
+.boot-caret {
+  color: var(--color-ice);
+  animation: boot-blink 0.9s steps(1) infinite;
+}
+@keyframes boot-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-caret,
+  .boot-panel-out,
+  .boot-bar {
+    animation: none;
+    transition: none;
+  }
+}

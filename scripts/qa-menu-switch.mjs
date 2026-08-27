@@ -1,0 +1,23 @@
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({ args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+page.on("pageerror", (e) => console.log("PAGEERROR", e.message));
+await page.goto("http://127.0.0.1:8080/", { waitUntil: "networkidle" });
+await page.waitForTimeout(700);
+await page.getByRole("button", { name: /Homing Swarm/ }).click();
+await page.waitForTimeout(900);
+await page.screenshot({ path: "/workspace/screenshots/play-toolbar.png" });
+const menuBtn = page.getByRole("button", { name: "Back to menu" });
+console.log("menu visible", await menuBtn.isVisible());
+const select = page.locator("#gun-select");
+console.log("select value", await select.inputValue());
+await select.selectOption("orbit");
+await page.waitForTimeout(800);
+console.log("after switch", await select.inputValue());
+await page.screenshot({ path: "/workspace/screenshots/switched-orbit.png" });
+await menuBtn.click();
+await page.waitForTimeout(500);
+console.log("back hangar", await page.getByText("BARRAGE").count());
+await page.screenshot({ path: "/workspace/screenshots/back-menu.png" });
+await browser.close();
