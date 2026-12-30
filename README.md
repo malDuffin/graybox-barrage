@@ -2,6 +2,8 @@
 
 A 3D gray-box shoot-em-up lab. Thirty-six classic shmup layouts (Space Invaders, Galaxian, Gradius, R-Type, Xenon 2, and more) plus an Experiment builder.
 
+First prototype video (28 August 2026): [watch on X](https://x.com/FaceForGames/status/2093117653774664070)
+
 Built with React Three Fiber, Box3D WASM debris, and BulletML-style patterns.
 
 This prototype is not listed on [FaceForGames.com](https://FaceForGames.com). It is a keyboard, mouse, and touch lab. It does not use face tracking, hand tracking, a single switch, or voice.
